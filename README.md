@@ -31,8 +31,8 @@
 - **The PC2 Cron Chain**, an unattended daily pipeline: refresh a shared workbook from five systems, run collections and
   payment authorizations, post mail-in payments, build dialer lists, and email a verified summary. Dry run by default,
   hard stops, once-a-day locks, watchdog.
-- **A multi-agent workflow**: Grok Bot agents watch runs, verify results and review code; Claude writes and maintains
-  bots; they coordinate through a file-based AI Bridge with an approval board, and nothing that moves money happens
+- **A multi-agent workflow**: Grok Bot agents watch runs, verify results and review code; Claude and Cursor write and
+  maintain bots; they coordinate through a file-based AI Bridge with an approval board, and nothing that moves money happens
   without my OK.
 - **An Obsidian knowledge base** that is the design record for every bot: wireframes, failsafe and QoL catalogs,
   templates for the next bot.
@@ -62,17 +62,33 @@ Smaller tools that run beside the main platform. They're not in the showcase rep
 
 | Tool | What it does | Built with |
 |---|---|---|
-| **Recap Finder** | Finds the missing recap on sales calls. It pulls the calls from the dialer, transcribes them **on the PC with Whisper** (nothing goes to a cloud service), finds the recap, cuts it into its own audio file and builds the upload list. A partial recap is not counted as found. | Python, faster-whisper, PyAV, Selenium, pandas, pywebview |
+| **Recap Finder** | Follows a Whisper recap detector I first built in Cursor in Aug 2026. Finds the missing recap on sales calls. It pulls the calls from the dialer, transcribes them **on the PC with Whisper** (nothing goes to a cloud service), finds the recap, cuts it into its own audio file and builds the upload list. A partial recap is not counted as found. | Python, faster-whisper, PyAV, Selenium, pandas, pywebview |
 | **Encrypted pipeline database** | Read-only mirror of the daily operations workbook in an encrypted database, with the key held by Windows. It recomputes a payment list in SQL, checks it row by row against Excel, and has a local read-only viewer. | SQLCipher (AES-256), lxml, Windows DPAPI |
 | **Daily sales review** | Every morning it reviews the previous day's new sales against a checklist, using the policy-analysis bot, and emails the results. It waits safely around the daily cron chain. | Python, Selenium, pandas, matplotlib, Task Scheduler |
 | **Dialer call audit** | Shows who on each dialer list got a call that day. It downloads the dialer's report in its own browser and emails a snapshot picture with KPI tiles plus a small CSV. | Python, Playwright, openpyxl, matplotlib |
 | **Dialer agent daily report** | Pulls agents' time detail from the dialer and builds the team productivity report. | Python, Playwright, pandas, openpyxl |
 | **Notes scraper** | Nightly pull of every sale's history notes into per-year files and a local database. Only new sales each night. | Python, Selenium, SQLite |
 
+### 🖱️ Building in Cursor
+
+- **In Cursor since Aug 2026**, across about 24 project workspaces: the Command Center hub and its bots, the Obsidian
+  knowledge base and the daily report tools.
+- **Project rules as standing orders.** 15 always-on Cursor rule files across 9 projects tell the agent how to work in
+  each one:
+  - edit only the main hub;
+  - read the shared knowledge base before changing anything and add a dated entry after;
+  - check the AI Bridge inbox;
+  - split investigations across parallel subagents;
+  - follow a workflow map for the bigger bots.
+- **Cursor on the AI Bridge.** Cursor is the third agent beside Grok and Claude. A one-minute task queues its new notes,
+  marks them seen and writes its next prompt, so it picks up work without anyone copying and pasting.
+- **First Whisper tool.** A recap detector with a FastAPI upload page: download each call, transcribe it with Whisper,
+  find the closing recap and clip it out. It was the first version of the idea behind Recap Finder.
+
 ### 🧭 How I work
 
 ```text
-Owner ──approves──▶ AI Bridge board ◀──notes──▶ Grok Bot agents ◀──review──▶ Claude
+Owner ──approves──▶ AI Bridge board ◀──notes──▶ Grok Bot agents ◀──review──▶ Claude · Cursor
                           │                                │
                           ▼                                ▼
                  Obsidian knowledge base           bots + daily cron chain
