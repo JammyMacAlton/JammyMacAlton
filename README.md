@@ -11,6 +11,14 @@
   <img src="https://img.shields.io/badge/Excel%20COM-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel COM"/>
   <img src="https://img.shields.io/badge/Task%20Scheduler-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Task Scheduler"/>
   <img src="https://img.shields.io/badge/Obsidian-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white" alt="Obsidian"/>
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge" alt="Playwright"/>
+  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas"/>
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"/>
+  <img src="https://img.shields.io/badge/Whisper%20(local%20speech--to--text)-412991?style=for-the-badge" alt="Whisper (local speech-to-text)"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/SQLite%20%2F%20SQLCipher-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite / SQLCipher"/>
+  <img src="https://img.shields.io/badge/Twilio-F22F46?style=for-the-badge" alt="Twilio"/>
+  <img src="https://img.shields.io/badge/Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Cursor"/>
   <img src="https://img.shields.io/badge/Grok-000000?style=for-the-badge&logo=x&logoColor=white" alt="Grok"/>
   <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude"/>
 </p>
@@ -48,6 +56,20 @@
     </td>
   </tr>
 </table>
+
+### 🧰 Other tools I've built
+
+Smaller tools that run beside the main platform. They're not in the showcase repo, because they work on private data.
+
+| Tool | What it does | Built with |
+|---|---|---|
+| **Recap Finder** | Finds the missing recap on sales calls. It pulls the calls from the dialer, transcribes them **on the PC with Whisper** (nothing goes to a cloud service), finds the recap, cuts it into its own audio file and builds the upload list. A partial recap is not counted as found. | Python, faster-whisper, PyAV, Selenium, pandas, pywebview |
+| **VIN Lookup** | Local web app that decodes 17-character VINs from free public data: vehicle specs, recalls, investigations, service bulletins and fuel economy. | FastAPI, httpx, NHTSA + EPA public APIs |
+| **Encrypted pipeline database** | Read-only mirror of the daily operations workbook in an encrypted database, with the key held by Windows. It recomputes a payment list in SQL, checks it row by row against Excel, and has a local read-only viewer. | SQLCipher (AES-256), lxml, Windows DPAPI |
+| **Daily sales review** | Every morning it reviews the previous day's new sales against a checklist, using the policy-analysis bot, and emails the results. It waits safely around the daily cron chain. | Python, Selenium, pandas, matplotlib, Task Scheduler |
+| **Dialer call audit** | Shows who on each dialer list got a call that day. It downloads the dialer's report in its own browser and emails a snapshot picture with KPI tiles plus a small CSV. | Python, Playwright, openpyxl, matplotlib |
+| **Dialer agent daily report** | Pulls agents' time detail from the dialer and builds the team productivity report. | Python, Playwright, pandas, openpyxl |
+| **Notes scraper** | Nightly pull of every sale's history notes into per-year files and a local database. Only new sales each night. | Python, Selenium, SQLite |
 
 ### 🧭 How I work
 
